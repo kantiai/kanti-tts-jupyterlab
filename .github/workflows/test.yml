@@ -1,0 +1,31 @@
+name: Test in the real JupyterLab
+on:
+  push: { paths-ignore: ["*.md", "*.png"] }
+  workflow_dispatch:
+jobs:
+  test:
+    strategy: { matrix: { lab: ["4.0.*", "4.*"], browser: [chromium, firefox] }, fail-fast: false }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install -q build "jupyterlab==${{ matrix.lab }}" ipykernel playwright; python -m build -q; pip install -q dist/*.whl; jupyter labextension list
+          python -m playwright install --with-deps ${{ matrix.browser }} > /dev/null
+          pulseaudio --version >/dev/null 2>&1 || sudo apt-get install -y -qq pulseaudio >/dev/null; pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=out
+          python test/in_jupyterlab.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "lab-${{ strategy.job-index }}", path: "*.png\nlab.log\ndist/*" }
+  release: # The files that the tests above have just used.
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: lab-2, path: files }
+      - run: gh release create $GITHUB_REF_NAME files/dist/* --repo $GITHUB_REPOSITORY --title "Kanti voice for JupyterLab" --notes "pip install the .whl file, then reload JupyterLab."
+        env: { GH_TOKEN: "${{ github.token }}" }

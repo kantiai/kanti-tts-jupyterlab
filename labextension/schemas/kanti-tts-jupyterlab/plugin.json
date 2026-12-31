@@ -1,0 +1,19 @@
+{
+  "title": "Kanti voice",
+  "description": "Reads cells aloud and says when a long cell is done.",
+  "jupyter.lab.toolbars": {
+    "Notebook": [{ "name": "kanti-read", "command": "kanti:read", "label": "", "rank": 45 }]
+  },
+  "jupyter.lab.menus": {
+    "context": [{ "command": "kanti:read", "selector": ".jp-Notebook .jp-Cell", "rank": 20 }]
+  },
+  "jupyter.lab.shortcuts": [
+    { "command": "kanti:read", "keys": ["Alt K"], "selector": ".jp-Notebook" }
+  ],
+  "properties": {
+    "announce": { "type": "boolean", "title": "Say when a long cell is done", "default": true },
+    "seconds": { "type": "number", "title": "A cell is long after this many seconds", "default": 20, "minimum": 0 }
+  },
+  "additionalProperties": false,
+  "type": "object"
+}

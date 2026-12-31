@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kanti-tts-jupyterlab"
+version = "1.0.1"
+description = "Hear your notebook: a button reads the cell, and a voice tells you when a long cell is done. Small, offline, no account."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "CMUDICT-LICENSE"]
+requires-python = ">=3.9"
+authors = [{name = "Kanti AI", email = "desk@kantiai.com"}]
+keywords = ["jupyterlab", "jupyter", "notebook", "text-to-speech", "tts", "voice", "accessibility", "notification", "offline"]
+classifiers = [
+  "Framework :: Jupyter",
+  "Framework :: Jupyter :: JupyterLab",
+  "Framework :: Jupyter :: JupyterLab :: 4",
+  "Framework :: Jupyter :: JupyterLab :: Extensions",
+  "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+[project.urls]
+Homepage = "https://kantiai.com/?utm_source=labextensions&utm_medium=listing"
+Repository = "https://github.com/kantiai/kanti-tts-jupyterlab"
+
+[tool.hatch.build]
+include = ["kanti_tts_jupyterlab", "labextension", "LICENSE*", "NOTICE", "CMUDICT-LICENSE"]
+[tool.hatch.build.targets.wheel]
+packages = ["kanti_tts_jupyterlab"]
+[tool.hatch.build.targets.wheel.shared-data]
+"labextension" = "share/jupyter/labextensions/kanti-tts-jupyterlab"
+"install.json" = "share/jupyter/labextensions/kanti-tts-jupyterlab/install.json"
+[tool.hatch.build.targets.sdist]
+include = ["kanti_tts_jupyterlab", "labextension", "install.json", "LICENSE*", "NOTICE", "CMUDICT-LICENSE", "README.md"]

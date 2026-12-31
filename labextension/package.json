@@ -1,0 +1,15 @@
+{
+  "name": "kanti-tts-jupyterlab",
+  "version": "1.0.1",
+  "description": "Hear your notebook: a button reads the cell, and a voice tells you when a long cell is done.",
+  "keywords": ["jupyter", "jupyterlab", "jupyterlab-extension", "text-to-speech"],
+  "homepage": "https://kantiai.com/?utm_source=labextensions&utm_medium=listing",
+  "repository": { "type": "git", "url": "https://github.com/kantiai/kanti-tts-jupyterlab.git" },
+  "license": "Apache-2.0",
+  "author": "Kanti AI",
+  "jupyterlab": {
+    "extension": "./extension",
+    "schemaDir": "schemas",
+    "_build": { "load": "static/kanti.js", "extension": "./extension" }
+  }
+}
