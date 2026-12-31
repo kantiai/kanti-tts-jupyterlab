@@ -45,9 +45,14 @@ try:
         assert got == want[: len(got)] and len(got) == 50
         print("50 of 50 sentences match, sample for sample")
         heard = lambda: page.evaluate("heard.length")
-        button = page.locator('.jp-NotebookPanel-toolbar [data-jp-item-name="kanti-read"] >> css=button, .jp-NotebookPanel-toolbar [data-jp-item-name="kanti-read"] jp-button').first
+        button = page.locator('.jp-NotebookPanel-toolbar [title^="Read this cell aloud"]').first
         page.locator(".jp-RenderedMarkdown p").first.click()
-        button.click()
+        try:
+            button.click(timeout=9000)
+        except Exception:
+            page.screenshot(path="lab.png")
+            print(page.locator(".jp-NotebookPanel-toolbar").first.inner_html()[-3000:])
+            raise
         page.wait_for_function("heard.length >= 4", timeout=15000)
         page.screenshot(path="lab.png")
         print("the button read a text cell:", page.evaluate("heard"))
