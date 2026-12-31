@@ -30,7 +30,7 @@
   // Whole sentences, so a long text starts at once.
   function pieces(text) {
     const out = []
-    for (const line of text.split(/\n+/)) for (let s of line.replace(/\s+/g, ' ').trim().split(/(?<=[.!?]) (?=["'“‘(]?[A-Z0-9])/)) {
+    for (const line of text.split(/\n+/)) for (let s of line.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])(?<!\b(?:Mr|Mrs|Ms|Dr|Prof|St|Mt|Rev|[A-Z])\.) (?=["'“‘(]?[A-Z0-9])/)) {
       while (s.length > 300) { const cut = s.lastIndexOf(' ', 300); out.push(s.slice(0, cut > 0 ? cut : 300)); s = s.slice(cut > 0 ? cut : 300) }
       out.push(s)
     }

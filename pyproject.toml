@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "kanti-tts-jupyterlab"
-version = "1.0.1"
+version = "1.0.2"
 description = "Hear your notebook: a button reads the cell, and a voice tells you when a long cell is done. Small, offline, no account."
 readme = "README.md"
 license = "Apache-2.0"
