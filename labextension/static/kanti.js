@@ -11,8 +11,10 @@
   }
 
   // The voice: 24 kHz, made in this page. The kernel, and any server, are not asked.
+  // Two files of the same voice: the faster one needs vector instructions, and this asks the browser for them.
+  const file = WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,7,1,96,2,123,123,1,123,3,2,1,0,10,11,1,9,0,32,0,32,1,253,186,1,11])) ? 'kanti-simd.wasm' : 'kanti.wasm'
   let engine, audio, playing = [], turn = 0, sound = []
-  const load = () => engine ||= WebAssembly.instantiateStreaming(fetch(new URL('kanti.wasm', here)), {
+  const load = () => engine ||= WebAssembly.instantiateStreaming(fetch(new URL(file, here)), {
     env: { on_pcm(at, n) { sound.push(new Int16Array(engine.x.memory.buffer, at, n).slice()); return 0 } },
   }).then(({ instance }) => { engine.x = instance.exports; engine.x.kanti_init(); return engine.x })
 
