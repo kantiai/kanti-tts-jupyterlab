@@ -27,5 +27,5 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: lab-2, path: files }
-      - run: gh release create $GITHUB_REF_NAME files/dist/* --repo $GITHUB_REPOSITORY --title "Kanti voice for JupyterLab" --notes "Much faster in today's browsers, and dates, times, prices, units and web addresses are read better. pip install the .whl file, then reload JupyterLab."
+      - run: gh release create $GITHUB_REF_NAME files/dist/* --repo $GITHUB_REPOSITORY --title "Kanti voice for JupyterLab" --notes "Ranges, timers, page counts and fractions are read right. pip install the .whl file, then reload JupyterLab."
         env: { GH_TOKEN: "${{ github.token }}" }
