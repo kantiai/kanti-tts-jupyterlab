@@ -24,7 +24,7 @@ Press again to stop.
 
 ## Good to know
 
-- The voice is a 355 KB file that runs in the browser page. No account, no key, and your notebook text goes nowhere.
+- The voice is a 332 KB file that runs in the browser page. No account, no key, and your notebook text goes nowhere.
 - It works with every kernel, also on a remote server: the sound is made on your side.
 - JupyterLab 4 and Notebook 7. English.
 - Settings, "Kanti voice": how long a long cell is, and turning the message off.
